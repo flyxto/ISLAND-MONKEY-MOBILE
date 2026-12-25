@@ -49,3 +49,4 @@ npx eas-cli@latest build --platform android --profile production
 - Confirm the package name `com.islandmonkey.app` in `app.json`. It can't change after the first upload.
 - Replace the stand-in icons in `assets/` with the original artwork.
 # ISLAND-MONKEY-MOBILE
+# ISLAND-MONKEY-MOBILE
