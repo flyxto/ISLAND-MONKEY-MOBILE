@@ -137,6 +137,12 @@ export const api = {
     );
   },
 
+  // Notifications
+  registerDevice: (token: string) => request<unknown>('/notifications/devices/register', { method: 'POST', body: { token } }),
+  /** Needs no session, so it still works after signing out. */
+  unregisterDevice: async (token: string) =>
+    read<unknown>(await send('/notifications/devices/unregister', { method: 'POST', body: { token } })),
+
   // Customer
   customer: () => request<T.Customer>('/customers/me'),
   updateCustomer: (body: Partial<Pick<T.Customer, 'firstName' | 'lastName' | 'phone' | 'avatarUrl'>>) =>
