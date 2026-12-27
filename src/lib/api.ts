@@ -130,9 +130,12 @@ export const api = {
   /** Answers the same whether or not the account exists. */
   forgotPassword: async (email: string, role: T.Role) =>
     read<unknown>(await send('/auth/forgot-password', { method: 'POST', body: { email, role } })),
-  /** The emailed code signs them in, with the new password. */
-  resetPassword: async (body: { email: string; role: T.Role; code: string; newPassword: string }) => {
-    const result = read<T.Session>(await send('/auth/reset-password', { method: 'POST', body }));
+  /** Uses up the emailed code. The token sets a new password once, within 15 minutes. */
+  verifyResetCode: async (body: { email: string; role: T.Role; code: string }) =>
+    read<{ resetToken: string }>(await send('/auth/verify-reset-code', { method: 'POST', body })),
+  /** Signs them in with the new password. */
+  resetPassword: async (resetToken: string, newPassword: string) => {
+    const result = read<T.Session>(await send('/auth/reset-password', { method: 'POST', body: { resetToken, newPassword } }));
     await saveSession({ accessToken: result.accessToken, refreshToken: result.refreshToken, role: result.role });
   },
   deletionSummary: () => request<T.DeletionSummary>('/account/deletion'),

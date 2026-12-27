@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/theme';
 import { Txt } from './ui';
@@ -34,6 +34,14 @@ export function AuthFrame({ title, subtitle, children }: { title: string; subtit
     </KeyboardAvoidingView>
   );
 }
+
+export const AuthLink = ({ label, onPress }: { label: string; onPress: () => void }) => (
+  <Pressable accessibilityRole="button" hitSlop={8} onPress={onPress}>
+    <Txt color={colors.accentText} center>
+      {label}
+    </Txt>
+  </Pressable>
+);
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: 24, gap: 18, maxWidth: 480, width: '100%', alignSelf: 'center' },
