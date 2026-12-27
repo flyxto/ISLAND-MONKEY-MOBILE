@@ -1,4 +1,6 @@
+import { File } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
+import { fetchSignedIn } from './api';
 import { config } from './config';
 
 /** Photos are stored either as full URLs or as keys in the media bucket. */
@@ -43,20 +45,22 @@ interface UploadTarget {
 /** Uploads straight to Cloudflare R2 with a short-lived signed URL. Returns the storage key. */
 export async function uploadPhoto(photo: PickedPhoto, target: UploadTarget): Promise<string> {
   if (!canUpload) throw new Error('Photo uploads are not set up in this build yet.');
-  const signed = await fetch(`${config.webUrl}/api/upload/presigned`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      filename: photo.name,
-      contentType: photo.type,
-      type: target.type,
-      category: target.category,
-      modelId: target.ownerId,
-    }),
+  const file = new File(photo.uri);
+  if (!file.exists || !file.size) throw new Error('That photo could not be read. Please choose another one.');
+  const signed = await fetchSignedIn(`${config.webUrl}/api/upload/presigned`, {
+    filename: photo.name,
+    contentType: photo.type,
+    size: file.size,
+    type: target.type,
+    category: target.category,
+    modelId: target.ownerId,
   });
-  if (!signed.ok) throw new Error('Could not start the photo upload. Please try again.');
+  if (!signed.ok) {
+    // The signer explains what is wrong with the photo, such as its size.
+    const { error } = (await signed.json().catch(() => ({}))) as { error?: string };
+    throw new Error(error ?? 'Could not start the photo upload. Please try again.');
+  }
   const { uploadUrl, r2Key } = (await signed.json()) as { uploadUrl: string; r2Key: string };
-  const file = await (await fetch(photo.uri)).blob();
   const stored = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': photo.type }, body: file });
   if (!stored.ok) throw new Error('The photo upload failed. Please try again.');
   return r2Key;

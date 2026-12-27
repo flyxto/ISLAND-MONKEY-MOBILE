@@ -115,6 +115,20 @@ async function request<R>(path: string, options: Options = {}): Promise<R> {
   return read<R>(await send(path, options, fresh.accessToken));
 }
 
+/** For our own services outside the API that check the same session, such as photo uploads. */
+export async function fetchSignedIn(url: string, body: unknown): Promise<Response> {
+  const post = (session: T.Session) =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
+      body: JSON.stringify(body),
+    });
+  const session = getSession();
+  if (!session) throw new ApiError('You have been signed out.', 401);
+  const response = await post(session);
+  return response.status === 401 ? post(await refreshSession(session)) : response;
+}
+
 const id = encodeURIComponent;
 
 export const api = {
