@@ -1,3 +1,11 @@
+import type { Role } from './types';
+
+export const ROLES = [
+  { value: 'customer', label: 'Customer' },
+  { value: 'model', label: 'Model' },
+  { value: 'partner', label: 'Partner' },
+] as const satisfies { value: Role; label: string }[];
+
 export const DISCIPLINES = [
   'Fashion',
   'Commercial',

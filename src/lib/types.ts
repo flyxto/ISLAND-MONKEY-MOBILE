@@ -11,6 +11,13 @@ export interface Session {
   role: Role;
 }
 
+/** What deleting the account would take with it. */
+export interface DeletionSummary {
+  upcomingBookings: number;
+  upcomingJobs: number;
+  points: number;
+}
+
 export interface Balance {
   pointsBalance: number;
   conversionRateLKR: number;

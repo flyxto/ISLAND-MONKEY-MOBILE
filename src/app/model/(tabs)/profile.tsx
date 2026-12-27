@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { Pencil } from 'lucide-react-native';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AccountCard, SignOutRow } from '@/components/account';
+import { AccountCard, DeleteAccountRow, SignOutRow } from '@/components/account';
 import { ModelHeader } from '@/components/model';
 import { NotificationsRow } from '@/components/notifications';
 import { Frame, Row, TAB_SPACE } from '@/components/shell';
@@ -102,6 +102,7 @@ export default function ModelProfileScreen() {
         <Card style={{ padding: 6, gap: 0 }}>
           <NotificationsRow />
           <SignOutRow />
+          <DeleteAccountRow role="model" />
         </Card>
       </ScrollView>
     </Frame>

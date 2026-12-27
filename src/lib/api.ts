@@ -127,6 +127,19 @@ export const api = {
     const result = read<T.Session>(await send('/auth/register', { method: 'POST', body: input }));
     await saveSession({ accessToken: result.accessToken, refreshToken: result.refreshToken, role: input.role });
   },
+  /** Answers the same whether or not the account exists. */
+  forgotPassword: async (email: string, role: T.Role) =>
+    read<unknown>(await send('/auth/forgot-password', { method: 'POST', body: { email, role } })),
+  /** The emailed code signs them in, with the new password. */
+  resetPassword: async (body: { email: string; role: T.Role; code: string; newPassword: string }) => {
+    const result = read<T.Session>(await send('/auth/reset-password', { method: 'POST', body }));
+    await saveSession({ accessToken: result.accessToken, refreshToken: result.refreshToken, role: result.role });
+  },
+  deletionSummary: () => request<T.DeletionSummary>('/account/deletion'),
+  deleteAccount: async (password: string) => {
+    await request<unknown>('/account/delete', { method: 'POST', body: { password } });
+    await clearSession();
+  },
   logout: async () => {
     const session = getSession();
     await clearSession();

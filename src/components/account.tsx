@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
-import { Camera, LogOut } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { Camera, LogOut, Trash2 } from 'lucide-react-native';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { api, errorMessage } from '@/lib/api';
 import { canUpload, pickPhotos, uploadPhoto } from '@/lib/media';
@@ -14,6 +15,10 @@ const signOut = () =>
   ]);
 
 export const SignOutRow = () => <MenuRow danger icon={LogOut} title="Sign out" onPress={signOut} />;
+
+export const DeleteAccountRow = ({ role }: { role: 'customer' | 'model' }) => (
+  <MenuRow danger icon={Trash2} title="Delete account" onPress={() => router.push(`/${role}/delete-account`)} />
+);
 
 interface Props {
   name: string;

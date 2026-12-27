@@ -5,14 +5,9 @@ import { AuthFrame } from '@/components/auth-frame';
 import { Button, Field, Notice, Segmented, Txt } from '@/components/ui';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import { haptics } from '@/lib/haptics';
+import { ROLES } from '@/lib/options';
 import type { Role } from '@/lib/types';
 import { colors } from '@/theme';
-
-const ROLES = [
-  { value: 'customer', label: 'Customer' },
-  { value: 'model', label: 'Model' },
-  { value: 'partner', label: 'Partner' },
-] as const satisfies { value: Role; label: string }[];
 
 export default function Login() {
   const [role, setRole] = useState<Role>('customer');
@@ -64,6 +59,16 @@ export default function Login() {
         returnKeyType="go"
         onSubmitEditing={submit}
       />
+      <Pressable
+        accessibilityRole="link"
+        hitSlop={12}
+        onPress={() => router.push({ pathname: '/forgot-password', params: { email: email.trim(), role } })}
+        style={{ alignSelf: 'flex-end' }}
+      >
+        <Txt size={13} color={colors.accentText}>
+          Forgot password?
+        </Txt>
+      </Pressable>
       {error ? <Notice>{error}</Notice> : null}
       <Button label={busy ? 'Signing in' : 'Sign in'} busy={busy} onPress={submit} />
       {role === 'partner' ? (

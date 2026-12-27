@@ -59,6 +59,19 @@ npx eas-cli@latest build --platform android --profile production
 
 `preview` makes an APK to install directly. `production` makes the bundle for Google Play.
 
+`app.config.js` removes two developer-only permissions from every build except `development`.
+
+## Password reset and account deletion
+
+Both need email, which the API sends through [Resend](https://resend.com). Set these on the API server:
+
+| Variable | What it does |
+| --- | --- |
+| `RESEND_API_KEY` | Secret key from Resend. Without it, codes can't be sent and the app says so. |
+| `EMAIL_FROM` | Sender, such as `Island Monkey <hello@your-domain>`. The domain must be verified in Resend. |
+
+Google Play asks for a web page where people can delete their account. It is `/delete-account` on the API's address.
+
 ## Before the first store release
 
 - Confirm the package name `com.islandmonkey.app` in `app.json`. It can't change after the first upload.
