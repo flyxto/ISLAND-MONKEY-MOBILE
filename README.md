@@ -21,7 +21,7 @@ Then open the project in Expo Go on an Android phone on the same Wi-Fi. `npm run
 | `EXPO_PUBLIC_API_URL` | API origin, without `/api`. Store builds need an `https://` address. |
 | `EXPO_PUBLIC_R2_PUBLIC_URL` | Public address of the media bucket. Photo uploads are off when empty. |
 
-These are built into the app and anyone can read them, so never put secrets here. For EAS builds, set them in the matching EAS environment (`preview` or `production`).
+These are built into the app and anyone can read them, so never put secrets here. For EAS builds, both are set in `eas.json`.
 
 ## Code layout
 

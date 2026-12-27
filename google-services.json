@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080742816939",
+    "project_id": "islandmonkey-app",
+    "storage_bucket": "islandmonkey-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080742816939:android:0573428dbb31b29d9b1bee",
+        "android_client_info": {
+          "package_name": "com.islandmonkey.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtKzQZYa8CQORnWx_GkATK6GcA96wYnno"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

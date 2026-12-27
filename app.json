@@ -10,6 +10,7 @@
     "backgroundColor": "#0D0E12",
     "android": {
       "package": "com.islandmonkey.app",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#E84A23",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -54,6 +55,8 @@
         }
       ]
     ],
-    "experiments": { "typedRoutes": true }
+    "experiments": { "typedRoutes": true },
+    "extra": { "eas": { "projectId": "6d5ca3ed-2f60-44b7-a0b3-0fa5865e1d64" } },
+    "owner": "flyxtomobiledev"
   }
 }

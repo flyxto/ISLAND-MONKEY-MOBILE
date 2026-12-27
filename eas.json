@@ -9,12 +9,20 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "environment": "preview"
+      "environment": "preview",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://island-moneky-api.onrender.com",
+        "EXPO_PUBLIC_R2_PUBLIC_URL": "https://pub-ce567c514b3c4bf3b44eba4577a23b60.r2.dev"
+      }
     },
     "production": {
       "autoIncrement": true,
       "android": { "buildType": "app-bundle" },
-      "environment": "production"
+      "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://island-moneky-api.onrender.com",
+        "EXPO_PUBLIC_R2_PUBLIC_URL": "https://pub-ce567c514b3c4bf3b44eba4577a23b60.r2.dev"
+      }
     }
   },
   "submit": {
