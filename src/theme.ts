@@ -1,0 +1,45 @@
+/** Design tokens carried over from the Island Monkey web app. */
+export const colors = {
+  accent: '#FF6433',
+  accentDark: '#E84A23',
+  accentTint: '#FFF0EB',
+  accentText: '#D9431A',
+  frame: '#0D0E12',
+  frameField: '#1A1A1E',
+  frameButton: '#26262C',
+  panel: '#DCE0E2',
+  card: '#FFFFFF',
+  border: 'rgba(0,0,0,0.06)',
+  line: '#E2E8F0',
+  field: '#F8FAFC',
+  ink: '#0F172A',
+  body: '#334155',
+  muted: '#64748B',
+  navy: '#0B1C30',
+  white: '#FFFFFF',
+  green: '#047857',
+  greenTint: '#ECFDF5',
+  greenLine: '#A7F3D0',
+  amber: '#B45309',
+  amberTint: '#FFFBEB',
+  amberLine: '#FDE68A',
+  rose: '#E11D48',
+  roseTint: '#FFF1F2',
+  roseLine: '#FECDD3',
+  slateTint: '#F1F5F9',
+} as const;
+
+export const gradients = {
+  frame: ['#4C525E', '#18191F', '#0D0E12'],
+  header: ['#E84A23', '#FF6A48', '#FF8C6E'],
+  button: ['#FF7A45', '#FF6433', '#E84A23'],
+  glass: ['#FFFFFF', '#F6F8FA', '#E3E7EC'],
+  profile: ['#FFEFE8', '#FAF6F3', '#F6F7F9'],
+  warm: ['#F59E0B', '#F97316', '#E84A23'],
+  cool: ['#14B8A6', '#10B981', '#059669'],
+  done: ['#475569', '#1E293B'],
+  photo: ['rgba(0,0,0,0.6)', 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.75)'],
+  placeholder: ['#E2E8F0', '#FFEDD5', '#FEF3C7'],
+} as const;
+
+export const radius = { sm: 12, md: 16, lg: 24, panel: 36, pill: 999 } as const;
