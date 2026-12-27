@@ -12,7 +12,7 @@ cp .env.example .env.local
 npm start
 ```
 
-Then open the project in Expo Go on an Android phone on the same Wi-Fi. With `EXPO_PUBLIC_API_URL` empty, the app calls port 3001 on the computer running Expo.
+Then open the project in Expo Go on an Android phone on the same Wi-Fi. `npm run android` opens it on an emulator. With `EXPO_PUBLIC_API_URL` empty, the app calls port 3001 on the computer running Expo.
 
 ## Settings
 
@@ -32,6 +32,22 @@ These are built into the app and anyone can read them, so never put secrets here
 - `src/theme.ts`: colors, gradients and corner sizes
 
 Two time rules are easy to get wrong. Studio booking times are stored as the wall-clock time labelled UTC, so show them with `studioTime`. Model bookings and points are real UTC, so show them with `colomboTime`.
+
+## Push notifications
+
+The API decides who is told what, in `src/modules/notifications`. The app registers the phone, asks for permission and opens the right screen on a tap, in `src/lib/notifications.ts`. Expo Go can't receive push messages on Android, so the app hides these controls there and needs its own test build.
+
+One-time setup:
+
+1. Create an account at [expo.dev](https://expo.dev), then run `npx eas-cli@latest login` and `npx eas-cli@latest init`. This adds the project ID to `app.json`.
+2. In the [Firebase console](https://console.firebase.google.com), create a project and add an Android app with the package name `com.islandmonkey.app`. Download `google-services.json` into this folder.
+3. In `app.json`, add `"googleServicesFile": "./google-services.json"` inside `android`.
+4. In Firebase, open Settings, then Service accounts, and generate a new private key. Keep this file out of the repository.
+5. Run `npx eas-cli@latest credentials`, choose Android, then Google Service Account, then push notifications (FCM V1), and upload the key.
+6. Build and install the test app: `npx eas-cli@latest build --platform android --profile development`
+7. Start it with `npm run dev`.
+
+The API needs its `add_push_notifications` migration. It has no required settings. If you turn on enhanced push security at expo.dev, set `EXPO_ACCESS_TOKEN` on the API server.
 
 ## Check and build
 

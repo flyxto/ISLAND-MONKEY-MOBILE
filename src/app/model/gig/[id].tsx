@@ -22,7 +22,7 @@ export default function GigScreen() {
   if (gig) return <Form gig={gig} />;
   return (
     <DetailScreen title="Edit gig" onBack={goBack('/model')}>
-      {gigs.isPending ? (
+      {gigs.isFetching ? (
         <Loading />
       ) : gigs.error ? (
         <LoadError message={errorMessage(gigs.error)} onRetry={() => void gigs.refetch()} />

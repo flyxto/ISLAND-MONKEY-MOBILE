@@ -4,6 +4,7 @@ import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AccountCard, SignOutRow } from '@/components/account';
 import { ModelHeader } from '@/components/model';
+import { NotificationsRow } from '@/components/notifications';
 import { Frame, Row, TAB_SPACE } from '@/components/shell';
 import { Badge, Button, Card, DetailRow, Loading, LoadError, Txt } from '@/components/ui';
 import { api, errorMessage } from '@/lib/api';
@@ -100,7 +101,8 @@ export default function ModelProfileScreen() {
         ) : (
           <Loading />
         )}
-        <Card style={{ padding: 6 }}>
+        <Card style={{ padding: 6, gap: 0 }}>
+          <NotificationsRow />
           <SignOutRow />
         </Card>
       </ScrollView>

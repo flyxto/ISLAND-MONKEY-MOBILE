@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { CalendarDays, Camera, Plus } from 'lucide-react-native';
 import { Pressable } from 'react-native';
 import { ModelBookingRow, ModelHeader } from '@/components/model';
+import { NotificationsCard } from '@/components/notifications';
 import { Frame, PanelList, QuickRow } from '@/components/shell';
 import { Empty, GlassTile, Txt } from '@/components/ui';
 import { refresh, useModelBookings } from '@/lib/queries';
@@ -29,6 +30,7 @@ export default function ModelHome() {
             </Txt>
           </Pressable>
         }
+        extra={<NotificationsCard detail="Hear about new bookings and gig approvals straight away." />}
         data={open.slice(0, 5)}
         state={{ ...bookings, refetch: () => refresh('modelBookings', 'model') }}
         keyOf={(b) => b.id}

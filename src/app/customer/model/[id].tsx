@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DateField } from '@/components/date-field';
+import { NotificationsCard } from '@/components/notifications';
 import { DetailScreen, goBack, Row } from '@/components/shell';
 import { Badge, Button, Card, DetailRow, Empty, Field, IconButton, Loading, LoadError, Notice, Photo, Txt } from '@/components/ui';
 import { api, errorMessage } from '@/lib/api';
@@ -74,13 +75,16 @@ function Profile({ model }: { model: ModelListing }) {
     return (
       <DetailScreen title={name} onBack={stage === 'sent' ? goBack('/customer') : () => setStage('view')} footer={footer}>
         {stage === 'sent' ? (
-          <Card style={{ alignItems: 'center', paddingVertical: 28 }}>
-            <CircleCheck size={36} color={colors.green} />
-            <Txt size={18}>Request sent</Txt>
-            <Txt size={13} weight="400" color={colors.muted} center>
-              The studio will contact {name} and call you to confirm the date, time and price.
-            </Txt>
-          </Card>
+          <>
+            <Card style={{ alignItems: 'center', paddingVertical: 28 }}>
+              <CircleCheck size={36} color={colors.green} />
+              <Txt size={18}>Request sent</Txt>
+              <Txt size={13} weight="400" color={colors.muted} center>
+                The studio will contact {name} and call you to confirm the date, time and price.
+              </Txt>
+            </Card>
+            <NotificationsCard detail="Find out as soon as the studio answers your request." />
+          </>
         ) : (
           <Card style={{ gap: 16 }}>
             <DateField label="Preferred date (optional)" value={preferredDate} min={todayInColombo()} onChange={setPreferredDate} />

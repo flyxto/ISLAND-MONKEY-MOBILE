@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
 import { useEffect } from 'react';
+import { useNotificationEvents } from '@/lib/notifications';
 import { savePass, toPass } from '@/lib/pass';
 import { useCustomer } from '@/lib/queries';
 import { colors } from '@/theme';
@@ -8,6 +9,7 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 export default function CustomerLayout() {
   const { data } = useCustomer();
+  useNotificationEvents();
 
   // Keep the saved pass current so it opens without a connection.
   useEffect(() => {

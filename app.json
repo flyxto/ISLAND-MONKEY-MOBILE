@@ -35,6 +35,7 @@
       "expo-image",
       ["expo-splash-screen", { "backgroundColor": "#E84A23", "image": "./assets/splash-icon.png", "imageWidth": 180 }],
       "@react-native-community/datetimepicker",
+      ["expo-notifications", { "icon": "./assets/notification-icon.png", "color": "#E84A23", "defaultChannel": "bookings" }],
       [
         "expo-camera",
         {

@@ -27,7 +27,7 @@ export default function ModelBookingDetail() {
   if (!booking) {
     return (
       <DetailScreen title="Booking" onBack={back}>
-        {bookings.isPending ? (
+        {bookings.isFetching ? (
           <Loading />
         ) : bookings.error ? (
           <LoadError message={errorMessage(bookings.error)} onRetry={() => void bookings.refetch()} />

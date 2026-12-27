@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { History, Pencil, QrCode } from 'lucide-react-native';
 import { AccountCard, SignOutRow } from '@/components/account';
+import { NotificationsRow } from '@/components/notifications';
 import { MenuRow } from '@/components/rows';
 import { DetailScreen, goBack } from '@/components/shell';
 import { Card, Loading, LoadError } from '@/components/ui';
@@ -39,6 +40,7 @@ export default function CustomerProfile() {
             <MenuRow icon={Pencil} title="Edit profile" onPress={() => router.push('/customer/edit-profile')} />
           </>
         ) : null}
+        <NotificationsRow />
       </Card>
       <Card style={{ padding: 6 }}>
         <SignOutRow />

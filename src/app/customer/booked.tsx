@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Check } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import { NotificationsCard } from '@/components/notifications';
 import { DetailScreen, goBack } from '@/components/shell';
 import { Badge, Button, Card, DetailRow, Divider, Txt } from '@/components/ui';
 import { lkr, studioTime } from '@/lib/format';
@@ -46,6 +47,13 @@ export default function Booked() {
         <Divider />
         <DetailRow strong label="Total" value={lkr(p.total)} />
       </Card>
+      <NotificationsCard
+        detail={
+          confirmed
+            ? 'Get a reminder the day before, and hear about any change to your session.'
+            : 'Find out as soon as the studio confirms, and get a reminder the day before.'
+        }
+      />
     </DetailScreen>
   );
 }
