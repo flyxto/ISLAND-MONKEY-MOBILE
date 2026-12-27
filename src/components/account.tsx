@@ -20,17 +20,15 @@ interface Props {
   email: string;
   detail?: string;
   photo?: string | null;
-  ownerId: string;
-  category: 'customers' | 'partners' | 'models';
   onPhoto: (key: string) => Promise<unknown>;
 }
 
 /** Photo, name and email at the top of each profile screen. */
-export function AccountCard({ name, email, detail, photo, ownerId, category, onPhoto }: Props) {
+export function AccountCard({ name, email, detail, photo, onPhoto }: Props) {
   const upload = useMutation({
     mutationFn: async () => {
       const [picked] = await pickPhotos({ square: true });
-      if (picked) await onPhoto(await uploadPhoto(picked, { type: 'profile', category, ownerId }));
+      if (picked) await onPhoto(await uploadPhoto(picked, 'profile'));
     },
     onError: (error) => Alert.alert("Photo wasn't changed", errorMessage(error)),
   });

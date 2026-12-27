@@ -58,8 +58,6 @@ function Details({ partner }: { partner: Partner }) {
         name={partner.storeName}
         email={partner.email}
         photo={partner.avatarUrl}
-        ownerId={partner.id}
-        category="partners"
         onPhoto={async (avatarUrl) => {
           await api.updatePartner({ avatarUrl });
           await refresh('partner');

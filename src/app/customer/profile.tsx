@@ -20,8 +20,6 @@ export default function CustomerProfile() {
           email={me.email}
           detail={`Member ID ${me.memberId}`}
           photo={me.avatarUrl}
-          ownerId={me.id}
-          category="customers"
           onPhoto={async (avatarUrl) => {
             await api.updateCustomer({ avatarUrl });
             await refresh('customer');

@@ -115,20 +115,6 @@ async function request<R>(path: string, options: Options = {}): Promise<R> {
   return read<R>(await send(path, options, fresh.accessToken));
 }
 
-/** For our own services outside the API that check the same session, such as photo uploads. */
-export async function fetchSignedIn(url: string, body: unknown): Promise<Response> {
-  const post = (session: T.Session) =>
-    fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.accessToken}` },
-      body: JSON.stringify(body),
-    });
-  const session = getSession();
-  if (!session) throw new ApiError('You have been signed out.', 401);
-  const response = await post(session);
-  return response.status === 401 ? post(await refreshSession(session)) : response;
-}
-
 const id = encodeURIComponent;
 
 export const api = {
@@ -156,6 +142,11 @@ export const api = {
   /** Needs no session, so it still works after signing out. */
   unregisterDevice: async (token: string) =>
     read<unknown>(await send('/notifications/devices/unregister', { method: 'POST', body: { token } })),
+
+  // Photos
+  /** A short-lived link that accepts one photo of exactly this type and size, and the key to save afterwards. */
+  photoUploadLink: (body: { type: T.PhotoUse; contentType: string; size: number }) =>
+    request<{ uploadUrl: string; key: string }>('/uploads/photo', { method: 'POST', body }),
 
   // Customer
   customer: () => request<T.Customer>('/customers/me'),

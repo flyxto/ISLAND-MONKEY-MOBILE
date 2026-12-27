@@ -61,8 +61,6 @@ export default function ModelProfileScreen() {
               email={me.user.email}
               detail={me.handle}
               photo={me.avatarUrl}
-              ownerId={me.id}
-              category="models"
               onPhoto={async (avatarUrl) => {
                 await api.updateModel({ avatarUrl });
                 await refresh('model');

@@ -9,7 +9,7 @@ import { Badge, Button, Card, Empty, Field, Loading, LoadError, Notice, Photo, T
 import { api, errorMessage } from '@/lib/api';
 import { haptics } from '@/lib/haptics';
 import { canUpload, pickPhotos, uploadPhoto, type PickedPhoto } from '@/lib/media';
-import { refresh, useGigs, useModel } from '@/lib/queries';
+import { refresh, useGigs } from '@/lib/queries';
 import type { Gig } from '@/lib/types';
 import { colors, radius } from '@/theme';
 
@@ -52,7 +52,6 @@ type FormKey = (typeof FIELDS)[number]['key'];
 
 function Form({ gig }: { gig?: Gig }) {
   const back = goBack('/model');
-  const model = useModel();
   const [form, setForm] = useState<Record<FormKey, string>>({
     title: gig?.title ?? '',
     tag: gig?.tag ?? '',
@@ -78,10 +77,9 @@ function Form({ gig }: { gig?: Gig }) {
 
   const save = useMutation({
     mutationFn: async () => {
-      const ownerId = model.data?.id;
-      if (!ownerId || !cover) throw new Error('Your profile is still loading. Please try again.');
+      if (!cover) throw new Error('Please add a cover photo.');
       const store = async (photo: GigPhoto, type: 'gig-cover' | 'gig-gallery') =>
-        'key' in photo ? photo.key : uploadPhoto(photo.picked, { type, category: 'gigs', ownerId });
+        'key' in photo ? photo.key : uploadPhoto(photo.picked, type);
       const coverImageUrl = await store(cover, 'gig-cover');
       // Remember finished uploads, so a retry doesn't send them again.
       setCover({ key: coverImageUrl });

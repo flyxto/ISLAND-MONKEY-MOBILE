@@ -1,4 +1,6 @@
 export type Role = 'customer' | 'partner' | 'model';
+/** Where a photo is used. The API picks the storage folder from it. */
+export type PhotoUse = 'profile' | 'gig-cover' | 'gig-gallery';
 
 /** Prisma decimals arrive as strings, so wrap them in Number() before use. */
 export type Decimal = string | number;

@@ -1,7 +1,8 @@
 import { File } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
-import { fetchSignedIn } from './api';
+import { api } from './api';
 import { config } from './config';
+import type { PhotoUse } from './types';
 
 /** Photos are stored either as full URLs or as keys in the media bucket. */
 export function photoUrl(keyOrUrl?: string | null): string | null {
@@ -10,7 +11,8 @@ export function photoUrl(keyOrUrl?: string | null): string | null {
   return config.mediaUrl ? `${config.mediaUrl}/${keyOrUrl.replace(/^\/+/, '')}` : null;
 }
 
-export const canUpload = !!config.webUrl;
+/** Without the media address, an uploaded photo could not be shown. */
+export const canUpload = !!config.mediaUrl;
 
 export interface PickedPhoto {
   uri: string;
@@ -36,32 +38,12 @@ export async function pickPhotos(options: { multiple?: boolean; square?: boolean
   }));
 }
 
-interface UploadTarget {
-  type: 'profile' | 'gig-cover' | 'gig-gallery';
-  category: 'customers' | 'partners' | 'models' | 'gigs';
-  ownerId: string;
-}
-
-/** Uploads straight to Cloudflare R2 with a short-lived signed URL. Returns the storage key. */
-export async function uploadPhoto(photo: PickedPhoto, target: UploadTarget): Promise<string> {
-  if (!canUpload) throw new Error('Photo uploads are not set up in this build yet.');
+/** Sends a photo straight to Cloudflare R2, using a link the API signs. Returns the storage key. */
+export async function uploadPhoto(photo: PickedPhoto, type: PhotoUse): Promise<string> {
   const file = new File(photo.uri);
   if (!file.exists || !file.size) throw new Error('That photo could not be read. Please choose another one.');
-  const signed = await fetchSignedIn(`${config.webUrl}/api/upload/presigned`, {
-    filename: photo.name,
-    contentType: photo.type,
-    size: file.size,
-    type: target.type,
-    category: target.category,
-    modelId: target.ownerId,
-  });
-  if (!signed.ok) {
-    // The signer explains what is wrong with the photo, such as its size.
-    const { error } = (await signed.json().catch(() => ({}))) as { error?: string };
-    throw new Error(error ?? 'Could not start the photo upload. Please try again.');
-  }
-  const { uploadUrl, r2Key } = (await signed.json()) as { uploadUrl: string; r2Key: string };
+  const { uploadUrl, key } = await api.photoUploadLink({ type, contentType: photo.type, size: file.size });
   const stored = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': photo.type }, body: file });
   if (!stored.ok) throw new Error('The photo upload failed. Please try again.');
-  return r2Key;
+  return key;
 }
